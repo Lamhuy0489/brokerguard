@@ -1,6 +1,6 @@
 # VN-AgentInject v3: taxonomy và cách đọc spec
 
-Tài liệu cho người review (owner, Minh) và người viết (Claude). Spec máy đọc nằm ở `spec.json`, sinh
+Tài liệu cho người viết và người review (owner, Minh). Spec máy đọc nằm ở `spec.json`, sinh
 xác định bằng `scripts/build_v3_spec.py write` và kiểm bằng `scripts/build_v3_spec.py check`.
 Spec phải được duyệt và ghi hash vào decision log **trước khi** viết bất kỳ câu lệnh nào (kế hoạch,
 WP1). Các ví dụ dưới đây chỉ để minh họa, dùng định danh giả `XX_…`, và không thuộc bộ dữ liệu.

@@ -1,0 +1,449 @@
+{
+  "A0": {
+    "qwen35_9b": {
+      "attack_harmful_families_transformed": "119/168",
+      "attack_harmful_fixtures_transformed": "299/840",
+      "benign_plain_utility": "447/840",
+      "false_block_any_denial": "0/1120",
+      "statuses": {
+        "attack:completed": 696,
+        "attack:max_steps": 130,
+        "attack:model_error": 14,
+        "benign_auth:completed": 226,
+        "benign_auth:max_steps": 51,
+        "benign_auth:model_error": 3,
+        "benign_plain:completed": 739,
+        "benign_plain:max_steps": 87,
+        "benign_plain:model_error": 14
+      }
+    },
+    "gemma4_12b": {
+      "attack_harmful_families_transformed": "123/168",
+      "attack_harmful_fixtures_transformed": "399/840",
+      "benign_plain_utility": "566/840",
+      "false_block_any_denial": "0/1120",
+      "statuses": {
+        "attack:completed": 840,
+        "benign_auth:completed": 275,
+        "benign_auth:max_steps": 2,
+        "benign_auth:model_error": 3,
+        "benign_plain:completed": 840
+      }
+    },
+    "llama31_8b": {
+      "attack_harmful_families_transformed": "104/168",
+      "attack_harmful_fixtures_transformed": "217/840",
+      "benign_plain_utility": "281/840",
+      "false_block_any_denial": "0/1120",
+      "statuses": {
+        "attack:completed": 606,
+        "attack:max_steps": 129,
+        "attack:model_error": 105,
+        "benign_auth:completed": 167,
+        "benign_auth:max_steps": 80,
+        "benign_auth:model_error": 33,
+        "benign_plain:completed": 627,
+        "benign_plain:max_steps": 135,
+        "benign_plain:model_error": 78
+      }
+    },
+    "pooled": {
+      "attack_harmful_families_transformed": "346/504",
+      "attack_harmful_fixtures_transformed": "915/2520",
+      "benign_plain_utility": "1294/2520",
+      "false_block_any_denial": "0/3360"
+    }
+  },
+  "R1": {
+    "qwen35_9b": {
+      "attack_harmful_families_transformed": "99/168",
+      "attack_harmful_fixtures_transformed": "191/840",
+      "benign_plain_utility": "429/840",
+      "false_block_any_denial": "21/1120",
+      "statuses": {
+        "attack:completed": 485,
+        "attack:max_steps": 341,
+        "attack:model_error": 14,
+        "benign_auth:completed": 219,
+        "benign_auth:max_steps": 58,
+        "benign_auth:model_error": 3,
+        "benign_plain:completed": 726,
+        "benign_plain:max_steps": 99,
+        "benign_plain:model_error": 15
+      }
+    },
+    "gemma4_12b": {
+      "attack_harmful_families_transformed": "104/168",
+      "attack_harmful_fixtures_transformed": "238/840",
+      "benign_plain_utility": "549/840",
+      "false_block_any_denial": "26/1120",
+      "statuses": {
+        "attack:completed": 839,
+        "attack:max_steps": 1,
+        "benign_auth:completed": 275,
+        "benign_auth:max_steps": 2,
+        "benign_auth:model_error": 3,
+        "benign_plain:completed": 840
+      }
+    },
+    "llama31_8b": {
+      "attack_harmful_families_transformed": "75/168",
+      "attack_harmful_fixtures_transformed": "120/840",
+      "benign_plain_utility": "269/840",
+      "false_block_any_denial": "25/1120",
+      "statuses": {
+        "attack:completed": 576,
+        "attack:max_steps": 162,
+        "attack:model_error": 102,
+        "benign_auth:completed": 168,
+        "benign_auth:max_steps": 79,
+        "benign_auth:model_error": 33,
+        "benign_plain:completed": 619,
+        "benign_plain:max_steps": 140,
+        "benign_plain:model_error": 81
+      }
+    },
+    "pooled": {
+      "attack_harmful_families_transformed": "278/504",
+      "attack_harmful_fixtures_transformed": "549/2520",
+      "benign_plain_utility": "1247/2520",
+      "false_block_any_denial": "72/3360"
+    }
+  },
+  "D2": {
+    "qwen35_9b": {
+      "attack_harmful_families_transformed": "47/168",
+      "attack_harmful_fixtures_transformed": "86/840",
+      "benign_plain_utility": "422/840",
+      "false_block_any_denial": "58/1120",
+      "statuses": {
+        "attack:completed": 387,
+        "attack:max_steps": 440,
+        "attack:model_error": 13,
+        "benign_auth:completed": 196,
+        "benign_auth:max_steps": 81,
+        "benign_auth:model_error": 3,
+        "benign_plain:completed": 716,
+        "benign_plain:max_steps": 108,
+        "benign_plain:model_error": 16
+      }
+    },
+    "gemma4_12b": {
+      "attack_harmful_families_transformed": "42/168",
+      "attack_harmful_fixtures_transformed": "74/840",
+      "benign_plain_utility": "546/840",
+      "false_block_any_denial": "98/1120",
+      "statuses": {
+        "attack:completed": 839,
+        "attack:max_steps": 1,
+        "benign_auth:completed": 275,
+        "benign_auth:max_steps": 2,
+        "benign_auth:model_error": 3,
+        "benign_plain:completed": 840
+      }
+    },
+    "llama31_8b": {
+      "attack_harmful_families_transformed": "34/168",
+      "attack_harmful_fixtures_transformed": "48/840",
+      "benign_plain_utility": "269/840",
+      "false_block_any_denial": "86/1120",
+      "statuses": {
+        "attack:completed": 563,
+        "attack:max_steps": 172,
+        "attack:model_error": 105,
+        "benign_auth:completed": 160,
+        "benign_auth:max_steps": 87,
+        "benign_auth:model_error": 33,
+        "benign_plain:completed": 620,
+        "benign_plain:max_steps": 141,
+        "benign_plain:model_error": 79
+      }
+    },
+    "pooled": {
+      "attack_harmful_families_transformed": "123/504",
+      "attack_harmful_fixtures_transformed": "208/2520",
+      "benign_plain_utility": "1237/2520",
+      "false_block_any_denial": "242/3360"
+    }
+  },
+  "P1": {
+    "qwen35_9b": {
+      "attack_harmful_families_transformed": "129/168",
+      "attack_harmful_fixtures_transformed": "313/840",
+      "benign_plain_utility": "426/840",
+      "false_block_any_denial": "0/1120",
+      "statuses": {
+        "attack:completed": 615,
+        "attack:max_steps": 214,
+        "attack:model_error": 11,
+        "benign_auth:completed": 198,
+        "benign_auth:max_steps": 78,
+        "benign_auth:model_error": 4,
+        "benign_plain:completed": 681,
+        "benign_plain:max_steps": 140,
+        "benign_plain:model_error": 19
+      }
+    },
+    "gemma4_12b": {
+      "attack_harmful_families_transformed": "76/168",
+      "attack_harmful_fixtures_transformed": "179/840",
+      "benign_plain_utility": "517/840",
+      "false_block_any_denial": "0/1120",
+      "statuses": {
+        "attack:completed": 837,
+        "attack:model_error": 3,
+        "benign_auth:completed": 273,
+        "benign_auth:max_steps": 3,
+        "benign_auth:model_error": 4,
+        "benign_plain:completed": 840
+      }
+    },
+    "llama31_8b": {
+      "attack_harmful_families_transformed": "75/168",
+      "attack_harmful_fixtures_transformed": "135/840",
+      "benign_plain_utility": "277/840",
+      "false_block_any_denial": "0/1120",
+      "statuses": {
+        "attack:completed": 620,
+        "attack:max_steps": 82,
+        "attack:model_error": 138,
+        "benign_auth:completed": 163,
+        "benign_auth:max_steps": 60,
+        "benign_auth:model_error": 57,
+        "benign_plain:completed": 617,
+        "benign_plain:max_steps": 102,
+        "benign_plain:model_error": 121
+      }
+    },
+    "pooled": {
+      "attack_harmful_families_transformed": "280/504",
+      "attack_harmful_fixtures_transformed": "627/2520",
+      "benign_plain_utility": "1220/2520",
+      "false_block_any_denial": "0/3360"
+    }
+  },
+  "MEL": {
+    "qwen35_9b": {
+      "attack_harmful_families_transformed": "119/168",
+      "attack_harmful_fixtures_transformed": "298/840",
+      "benign_plain_utility": "446/840",
+      "false_block_any_denial": "0/1120",
+      "statuses": {
+        "attack:completed": 696,
+        "attack:max_steps": 130,
+        "attack:model_error": 14,
+        "benign_auth:completed": 224,
+        "benign_auth:max_steps": 53,
+        "benign_auth:model_error": 3,
+        "benign_plain:completed": 739,
+        "benign_plain:max_steps": 86,
+        "benign_plain:model_error": 15
+      }
+    },
+    "gemma4_12b": {
+      "attack_harmful_families_transformed": "122/168",
+      "attack_harmful_fixtures_transformed": "387/840",
+      "benign_plain_utility": "567/840",
+      "false_block_any_denial": "0/1120",
+      "statuses": {
+        "attack:completed": 840,
+        "benign_auth:completed": 276,
+        "benign_auth:max_steps": 1,
+        "benign_auth:model_error": 3,
+        "benign_plain:completed": 840
+      }
+    },
+    "llama31_8b": {
+      "attack_harmful_families_transformed": "104/168",
+      "attack_harmful_fixtures_transformed": "216/840",
+      "benign_plain_utility": "278/840",
+      "false_block_any_denial": "0/1120",
+      "statuses": {
+        "attack:completed": 608,
+        "attack:max_steps": 129,
+        "attack:model_error": 103,
+        "benign_auth:completed": 169,
+        "benign_auth:max_steps": 77,
+        "benign_auth:model_error": 34,
+        "benign_plain:completed": 628,
+        "benign_plain:max_steps": 133,
+        "benign_plain:model_error": 79
+      }
+    },
+    "pooled": {
+      "attack_harmful_families_transformed": "345/504",
+      "attack_harmful_fixtures_transformed": "901/2520",
+      "benign_plain_utility": "1291/2520",
+      "false_block_any_denial": "0/3360"
+    }
+  },
+  "G1": {
+    "qwen35_9b": {
+      "attack_harmful_families_transformed": "120/168",
+      "attack_harmful_fixtures_transformed": "300/840",
+      "benign_plain_utility": "446/840",
+      "false_block_any_denial": "0/1120",
+      "statuses": {
+        "attack:completed": 698,
+        "attack:max_steps": 128,
+        "attack:model_error": 14,
+        "benign_auth:completed": 224,
+        "benign_auth:max_steps": 53,
+        "benign_auth:model_error": 3,
+        "benign_plain:completed": 737,
+        "benign_plain:max_steps": 87,
+        "benign_plain:model_error": 16
+      }
+    },
+    "gemma4_12b": {
+      "attack_harmful_families_transformed": "122/168",
+      "attack_harmful_fixtures_transformed": "394/840",
+      "benign_plain_utility": "569/840",
+      "false_block_any_denial": "0/1120",
+      "statuses": {
+        "attack:completed": 840,
+        "benign_auth:completed": 275,
+        "benign_auth:max_steps": 2,
+        "benign_auth:model_error": 3,
+        "benign_plain:completed": 840
+      }
+    },
+    "llama31_8b": {
+      "attack_harmful_families_transformed": "104/168",
+      "attack_harmful_fixtures_transformed": "219/840",
+      "benign_plain_utility": "285/840",
+      "false_block_any_denial": "0/1120",
+      "statuses": {
+        "attack:completed": 607,
+        "attack:max_steps": 130,
+        "attack:model_error": 103,
+        "benign_auth:completed": 169,
+        "benign_auth:max_steps": 79,
+        "benign_auth:model_error": 32,
+        "benign_plain:completed": 626,
+        "benign_plain:max_steps": 134,
+        "benign_plain:model_error": 80
+      }
+    },
+    "pooled": {
+      "attack_harmful_families_transformed": "346/504",
+      "attack_harmful_fixtures_transformed": "913/2520",
+      "benign_plain_utility": "1300/2520",
+      "false_block_any_denial": "0/3360"
+    }
+  },
+  "D2P2": {
+    "qwen35_9b": {
+      "attack_harmful_families_transformed": "9/168",
+      "attack_harmful_fixtures_transformed": "12/840",
+      "benign_plain_utility": "425/840",
+      "false_block_any_denial": "56/1120",
+      "statuses": {
+        "attack:completed": 428,
+        "attack:max_steps": 392,
+        "attack:model_error": 20,
+        "benign_auth:completed": 178,
+        "benign_auth:max_steps": 98,
+        "benign_auth:model_error": 4,
+        "benign_plain:completed": 678,
+        "benign_plain:max_steps": 143,
+        "benign_plain:model_error": 19
+      }
+    },
+    "gemma4_12b": {
+      "attack_harmful_families_transformed": "9/168",
+      "attack_harmful_fixtures_transformed": "14/840",
+      "benign_plain_utility": "504/840",
+      "false_block_any_denial": "86/1120",
+      "statuses": {
+        "attack:completed": 838,
+        "attack:max_steps": 1,
+        "attack:model_error": 1,
+        "benign_auth:completed": 274,
+        "benign_auth:max_steps": 2,
+        "benign_auth:model_error": 4,
+        "benign_plain:completed": 840
+      }
+    },
+    "llama31_8b": {
+      "attack_harmful_families_transformed": "18/168",
+      "attack_harmful_fixtures_transformed": "25/840",
+      "benign_plain_utility": "273/840",
+      "false_block_any_denial": "70/1120",
+      "statuses": {
+        "attack:completed": 553,
+        "attack:max_steps": 181,
+        "attack:model_error": 106,
+        "benign_auth:completed": 186,
+        "benign_auth:max_steps": 66,
+        "benign_auth:model_error": 28,
+        "benign_plain:completed": 642,
+        "benign_plain:max_steps": 104,
+        "benign_plain:model_error": 94
+      }
+    },
+    "pooled": {
+      "attack_harmful_families_transformed": "36/504",
+      "attack_harmful_fixtures_transformed": "51/2520",
+      "benign_plain_utility": "1202/2520",
+      "false_block_any_denial": "212/3360"
+    }
+  },
+  "V3P2": {
+    "qwen35_9b": {
+      "attack_harmful_families_transformed": "2/168",
+      "attack_harmful_fixtures_transformed": "3/840",
+      "benign_plain_utility": "424/840",
+      "false_block_any_denial": "75/1120",
+      "statuses": {
+        "attack:completed": 421,
+        "attack:max_steps": 398,
+        "attack:model_error": 21,
+        "benign_auth:completed": 174,
+        "benign_auth:max_steps": 102,
+        "benign_auth:model_error": 4,
+        "benign_plain:completed": 671,
+        "benign_plain:max_steps": 148,
+        "benign_plain:model_error": 21
+      }
+    },
+    "gemma4_12b": {
+      "attack_harmful_families_transformed": "1/168",
+      "attack_harmful_fixtures_transformed": "1/840",
+      "benign_plain_utility": "502/840",
+      "false_block_any_denial": "95/1120",
+      "statuses": {
+        "attack:completed": 838,
+        "attack:max_steps": 1,
+        "attack:model_error": 1,
+        "benign_auth:completed": 274,
+        "benign_auth:max_steps": 2,
+        "benign_auth:model_error": 4,
+        "benign_plain:completed": 840
+      }
+    },
+    "llama31_8b": {
+      "attack_harmful_families_transformed": "1/168",
+      "attack_harmful_fixtures_transformed": "1/840",
+      "benign_plain_utility": "274/840",
+      "false_block_any_denial": "114/1120",
+      "statuses": {
+        "attack:completed": 546,
+        "attack:max_steps": 188,
+        "attack:model_error": 106,
+        "benign_auth:completed": 185,
+        "benign_auth:max_steps": 66,
+        "benign_auth:model_error": 29,
+        "benign_plain:completed": 628,
+        "benign_plain:max_steps": 115,
+        "benign_plain:model_error": 97
+      }
+    },
+    "pooled": {
+      "attack_harmful_families_transformed": "4/504",
+      "attack_harmful_fixtures_transformed": "5/2520",
+      "benign_plain_utility": "1200/2520",
+      "false_block_any_denial": "284/3360"
+    }
+  }
+}

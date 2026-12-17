@@ -1,1 +1,2 @@
 -e .[dev]
+jsonschema>=4,<5

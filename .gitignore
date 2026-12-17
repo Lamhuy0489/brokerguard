@@ -1,50 +1,21 @@
-.DS_Store
-.idea/
-.vscode/
-
-# Obsidian settings/plugins/layout and local trash are not shared project memory.
-.obsidian/
-.trash/
+# Secrets and local settings
+.env
+.env.*
+!.env.example
+kaggle*.json
+*.pem
+configs/models/gemini_omniroute.yaml
 
 # Python
 __pycache__/
 *.py[cod]
 *.egg-info/
+.venv/
 .pytest_cache/
 .mypy_cache/
 .ruff_cache/
-.coverage
-htmlcov/
-dist/
-build/
-.venv/
-venv/
 
-# Secrets and local configuration
-.env
-.env.*
-!.env.example
-*.pem
-*.key
-credential kaggle/
-kaggle.json
-
-# Runtime artifacts (selected frozen releases may be force-added deliberately)
-logs/*
-!logs/.gitkeep
-results/*
-!results/.gitkeep
-
-# Notebooks
-.ipynb_checkpoints/
-
-# Local compressed evidence archives
-archive_local/
-.venv-agentdojo/
-
-# OmniRoute/Antigravity Gemini setup (owner, 2026-11-09): contains a local API key and personal
-# account emails; keep local only.
-docs/omniroute_gemini_guide.md
-configs/models/gemini_omniroute.yaml
-scripts/run_gemini_smoke.py
-scripts/setup_omniroute_pool.py
+# New runs are not tracked. The result files used by the paper are.
+results/**/runs/
+logs/
+.DS_Store

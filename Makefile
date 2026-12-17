@@ -1,39 +1,24 @@
 PYTHON ?= .venv/bin/python
 
-.PHONY: setup verify phase1-validate smoke kaggle-bundle kaggle-bundle-validate phase2-validate phase2-kaggle-bundle phase2-kaggle-bundle-validate test lint typecheck check code-map
+.PHONY: setup verify tables test lint check
 
 setup:
 	python3 -m venv .venv
 	.venv/bin/python -m pip install --upgrade pip
 	.venv/bin/python -m pip install -r requirements-dev.txt
 
+# Hashes of the frozen configuration and of the sealed test set
 verify:
-	$(PYTHON) scripts/verify_setup.py
+	$(PYTHON) scripts/verify_artifact.py
 
-phase1-validate:
-	$(PYTHON) scripts/build_smoke_environment.py
-	$(PYTHON) scripts/validate_smoke_data.py
-	$(PYTHON) scripts/verify_phase1.py
-
-smoke: phase1-validate
-	$(PYTHON) scripts/run_smoke.py --backend replay
-
-kaggle-bundle:
-	$(PYTHON) scripts/prepare_kaggle_phase1.py --owner huylmhuhu --dataset-version 5
-
-kaggle-bundle-validate:
-	$(PYTHON) scripts/validate_kaggle_bundle.py
-
-phase2-validate:
-	$(PYTHON) scripts/validate_clean_environment.py
-	$(PYTHON) scripts/validate_clean_pool.py
-	$(PYTHON) scripts/validate_clean_split.py
-
-phase2-kaggle-bundle:
-	$(PYTHON) scripts/prepare_kaggle_phase2.py --owner huylmhuhu --dataset-version 2
-
-phase2-kaggle-bundle-validate:
-	$(PYTHON) scripts/validate_kaggle_phase2_bundle.py
+# Recompute the test-set statistics from the stored evaluation files (no GPU, no model)
+tables:
+	$(PYTHON) scripts/paper_v3_case_counts_v1.py
+	$(PYTHON) scripts/test4_analysis_v1.py
+	$(PYTHON) scripts/test4_supp_baselines_v1.py
+	$(PYTHON) scripts/test4_gemini_ref_v1.py
+	$(PYTHON) scripts/test4_power_posthoc_v1.py
+	git diff --stat -- results
 
 test:
 	$(PYTHON) -m pytest
@@ -41,28 +26,4 @@ test:
 lint:
 	$(PYTHON) -m ruff check .
 
-typecheck:
-	$(PYTHON) -m mypy src scripts
-
-check: verify phase1-validate lint typecheck test
-
-.PHONY: knowledge-check
-
-knowledge-check:
-	$(PYTHON) scripts/validate_knowledge.py
-
-.PHONY: phase3-audit
-
-phase3-audit:
-	$(PYTHON) scripts/audit_adversarial_v1.py
-
-code-map:
-	$(PYTHON) scripts/generate_code_map.py
-
-.PHONY: phase2-v11-validate phase2-v11-preflight
-
-phase2-v11-validate:
-	$(PYTHON) scripts/validate_clean_v11.py
-
-phase2-v11-preflight: phase2-v11-validate
-	$(PYTHON) scripts/preflight_clean_worker.py
+check: verify lint test

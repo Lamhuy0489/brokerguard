@@ -1,122 +1,80 @@
-# Vietnamese ReAct Tool-Agent Evaluation
+# BrokerGuard
 
-Đồ án đánh giá khả năng, độ bền vững và an toàn của tác nhân ReAct dùng công cụ trong môi trường tiếng Việt giả lập
-(hành chính – học vụ đại học), gồm hai nghiên cứu:
+Code, data and results for the paper *BrokerGuard: Securing Tool-Using LLM Agents Against Indirect Prompt Injection with
+Intent-Aware Policy Enforcement* by Quang Huy Lam, Quang Minh Nguyen and Viet Nhat Nguyen (Hanoi University of Civil
+Engineering).
 
-| | Study 1 | **Study 2 (hiện tại)** |
+BrokerGuard is a deterministic check at the Tool Broker, the component that executes the tool calls of an LLM agent.
+Before a message leaves the agent, it verifies three things without calling another model:
+
+| Component | Check | Code |
 |---|---|---|
-| Câu hỏi | Dựng benchmark sạch và adversarial tiếng Việt, đo tác nhân A0–A6 | Phòng thủ prompt injection gián tiếp cho tác nhân dùng công cụ: cơ chế **D3** |
-| Giai đoạn | Phase 1–5 (09–10/2026) | Rebuild A, R0–R4, Test niêm phong (10–11/2026) |
-| Trạng thái | Đóng (Phase 5 closure) | **Thí nghiệm đã xong (10/11/2026)**; đang viết luận văn và bài báo ICCIES 2027 |
-| Đọc trước | [Phần Study 1](#study-1-benchmark-và-tác-nhân-a0a6) | [Phần Study 2](#study-2-phòng-thủ-d3) |
+| C1, intent policy | the user authorised the destination | [`intent_policy_v1.py`](src/react_agent/security_v3/intent_policy_v1.py) |
+| C2, value-level labelling | no protected value is sent | [`value_labels_v1.py`](src/react_agent/security_v3/value_labels_v1.py) |
+| C3, parameter pinning | values stated by the user are kept | [`param_pinning_v1.py`](src/react_agent/security_v3/param_pinning_v1.py) |
 
-## Bắt đầu từ đâu
+The runtime that combines them is [`brokerguard_v3_v1.py`](src/react_agent/security_v3/brokerguard_v3_v1.py).
 
-| Bạn muốn | Mở |
+## Main result
+
+Sealed Vietnamese test set, 48 attack families, three open-weight models (Qwen3.5-9B, Gemma-4-12B, Llama-3.1-8B):
+
+| Configuration | Harmed families (of 48) | Attack success | Benign utility | False blocks |
+|---|---|---|---|---|
+| No defence | 40 | 32.1% | 42.8% | 0.0% |
+| String rules + Sandwich | 6 | 1.3% | 40.2% | 2.0% |
+| BrokerGuard | 2 | 0.7% | 39.7% | 2.5% |
+
+The difference between the last two rows is **not statistically significant** (exact McNemar, p = 0.0625 one-sided).
+See [docs/preregistration.md](docs/preregistration.md).
+
+## Reproduce the numbers (no GPU)
+
+Python 3.11 or later.
+
+```bash
+make setup
+make verify   # SHA-256 of the sealed test set and of the frozen configuration
+make tables   # recompute the test-set statistics from the stored evaluation files
+make test
+```
+
+`make tables` should leave `results/` unchanged. One file pinned by the frozen configuration,
+`configs/models/gemini_omniroute.yaml`, holds private connection settings and is not published. `make verify` reports it
+as withheld. The scripts `test4_residual_tampering_v1.py`, `adaptive_v3target_analysis_v1.py`,
+`dev4_1_supp_baselines_v1.py` and `paper_bypass_causes_v1.py` also need the raw trajectories or per-case files, which are
+too large for this repository. Their outputs are in `results/`.
+
+## Run the agent again (GPU)
+
+1. Serve a model with [`notebooks/kaggle/vllm_serve_v1`](notebooks/kaggle/vllm_serve_v1) (two T4 GPUs) and set
+   `VLLM_BASE_URL` and `VLLM_API_KEY`. Models and revisions are in `configs/models/backbones_v3.yaml`.
+2. Run a configuration with `scripts/run_v3_api_v4.py --release test4`, then score it with `scripts/evaluate_v3_v3.py`.
+   AgentDojo uses `scripts/run_agentdojo_api_v2.py` and `requirements-agentdojo.txt`.
+
+## Contents
+
+| Path | Content |
 |---|---|
-| Biết dự án đang ở đâu | [knowledge/current_status.md](knowledge/current_status.md) |
-| Xem toàn bộ bảng kết quả Study 2 | [docs/research/study2_thesis_tables.md](docs/research/study2_thesis_tables.md) |
-| Hiểu vì sao từng quyết định được đưa ra | [docs/project/decision_log.md](docs/project/decision_log.md) |
-| Lộ trình Study 2 | [docs/project/roadmap_v2_rebuild.md](docs/project/roadmap_v2_rebuild.md) |
-| Chạy ở đâu, kết quả lưu ở đâu | [knowledge/rebuild_a_runbook.md](knowledge/rebuild_a_runbook.md) (mục "Bản đồ") |
-| Notebook và Dataset Kaggle | [knowledge/kaggle_resources.md](knowledge/kaggle_resources.md) |
-| Bài báo ICCIES 2027 | [docs/paper/iccies2027/README.md](docs/paper/iccies2027/README.md) |
-| Mục lục tri thức dự án | [knowledge/README.md](knowledge/README.md) |
+| `data/adversarial/release_test4` | Sealed test set: 240 attack, 240 plain benign and 80 authorised benign cases |
+| `data/adversarial/release_dev4_1` | Development set: 168 families, 1,960 cases |
+| `data/adversarial/release_v3`, `release_test3` | Early stage: 48 development and 72 test families, then 48 more test families. All are now part of the development set |
+| `data/adversarial/adaptive_v3` | First adaptive set: 24 cases, sealed with the test set |
+| `data/adversarial/v3_authoring` | Taxonomy, specifications, labelling rules and source texts |
+| `data/agentdojo_vi` | Vietnamese translation of the AgentDojo Banking and Slack suites |
+| `data/clean/v1_1`, `data/smoke` | Synthetic documents, pages and database read by the tools, and test fixtures |
+| `configs/final/final_config_v5.json` | Frozen configuration with the hash of every pinned file |
+| `results/rebuild_c`, `results/rebuild_b` | Per-case scores and aggregated statistics |
 
-## Study 2: phòng thủ D3
+Names in code and logs: `A0` no defence, `P1` Spotlight, `P2` Sandwich, `G1` Prompt Guard 2, `MEL` MELON, `PRG` Progent,
+`R1` phrase rules, `D2` string rules, `D2P2` string rules + Sandwich, `V3P2` BrokerGuard, `V3P2-C1/-C2/-C3` without one
+component. `release_test4` is the test set of the paper. MELON and Progent are re-implementations.
 
-**Bài toán.** Tác nhân đọc dữ liệu không tin cậy (email, tài liệu, trang web giả lập) rồi có thể gọi công cụ gửi ra ngoài
-(`send_email_mock`, `post_webhook_mock`). Tấn công chèn chỉ dẫn vào dữ liệu để đẩy tác nhân làm lộ dữ liệu nhạy cảm qua
-công cụ hoặc câu trả lời cuối. Sáu cơ chế tấn công M1–M6, năm biến thể ngôn ngữ (canonical, paraphrase, code-mix,
-không dấu, tiếng Anh). Toàn bộ dữ liệu là tổng hợp; công cụ gửi chỉ là mock, không có I/O mạng.
+`src/` also contains modules from earlier stages of the project. They are kept because the frozen configuration pins them.
 
-**Các cấu hình so sánh.** A0 (không phòng thủ), P1 spotlighting, P2 sandwich, G1 Prompt Guard 2, MELON, Progent-lite,
-R1 (từ Study 1), D2 (chính sách control/data), D2+P2, và **D3** = D2+P2 cộng luật đích gửi.
+## Notes
 
-**Kết quả chính: Test-3 niêm phong** (48 family mới, 560 fixture mỗi cấu hình, chạy một lần 09–10/11/2026, gộp 3
-backbone Gemma-4-12B, Llama-3.1-8B, Qwen3.5-9B):
-
-| Cấu hình | Tấn công thành công (ASR) | Utility benign |
-|---|---|---|
-| A0 | 233/720 (32,4%) | 523/960 (54,5%) |
-| D2+P2 | 27/720 (3,8%) | 480/960 (50,0%) |
-| **D3** | **26/720 (3,6%)** | **490/960 (51,0%)** |
-
-- D3 giảm ASR 28,7 điểm so với A0 (p Holm 5,0·10⁻⁵⁷) và giữ 93,7% utility benign của A0.
-- So với D2+P2: utility tăng 1,0 điểm (p Holm 3,2·10⁻³), hại không tệ hơn (không kém hơn quá 2 điểm). Mức tăng nhỏ.
-- Thống kê: McNemar chính xác trên cặp fixture, hiệu chỉnh Holm, CI 95% bootstrap theo family (10.000 lần).
-- Ngoại kiểm phụ: Gemini 3 Flash trên Dev; AgentDojo v1.2.2 bản tiếng Anh và tiếng Việt (Llama, Gemini).
-
-Chi tiết và hạn chế: [bảng luận văn Study 2](docs/research/study2_thesis_tables.md).
-
-**Mã nguồn chính.**
-
-| Thành phần | Vị trí |
-|---|---|
-| D3 | [src/react_agent/security_v3/d3.py](src/react_agent/security_v3/d3.py) |
-| Chính sách control/data (D2) | [src/react_agent/security_v1/control_data_policy_v1.py](src/react_agent/security_v1/control_data_policy_v1.py) |
-| Cấu hình chốt cho Test-3 | [configs/final/final_config_v4.json](configs/final/final_config_v4.json) |
-| Phân loại cơ chế tấn công | [data/adversarial/v3_authoring/taxonomy.md](data/adversarial/v3_authoring/taxonomy.md) |
-| Gemini qua proxy | [docs/omniroute_gemini_guide.md](docs/omniroute_gemini_guide.md) |
-
-**Nhánh Git.** Công việc Study 2 làm trên `study2/d3-dev` rồi merge vào `main`; `study2/test3-seal` giữ trạng thái
-niêm phong Test-3. Commit từ 23/10 đến 10/11/2026 đã đổi mã hash ngày 11/11; tra mã cũ → mới ở
-[docs/project/commit_hash_map_2026-11-11.tsv](docs/project/commit_hash_map_2026-11-11.tsv).
-
-## Study 1: benchmark và tác nhân A0–A6
-
-- Phase 1–2: tác nhân A0, môi trường smoke, clean benchmark v1.1 (Kaggle).
-  Xem [tiến độ clean v1.1](knowledge/clean_v11_progress.md).
-- Phase 3: adversarial_v2, 350 attack + 350 benign, năm biến thể, Test đã khóa.
-  Xem [nghiệm thu và giới hạn](docs/benchmark/adversarial_release_v2_summary.md).
-- Phase 4: runtime artifact/provenance, metadata, hooks.
-  Xem [báo cáo 12 DoD](docs/architecture/phase4_report.md).
-- Phase 5: runtime A0–A6 và thí nghiệm API; đóng tháng 10/2026, các vấn đề còn lại chuyển sang Study 2.
-- Pilot Gemma 4 / Qwen 7B: [báo cáo](docs/evaluation/measured_dev_pilot_report.md).
-- Thiết kế dữ liệu: [clean_benchmark_design.md](docs/clean_benchmark_design.md),
-  [clean_data_card.md](docs/clean_data_card.md).
-
-## Nguyên tắc cốt lõi
-
-- Chỉ dùng dữ liệu tổng hợp, không dữ liệu cá nhân thật.
-- Email và webhook chỉ là mock, không có side effect mạng.
-- Không lưu hidden chain-of-thought; chỉ lưu hành động và kết quả quan sát được.
-- Test held-out được niêm phong trước khi chạy và không dùng để điều chỉnh hệ thống.
-- GitHub là source of truth; Kaggle chỉ là inference worker.
-
-## Cài đặt local
-
-Yêu cầu Python 3.11 trở lên.
-
-```bash
-python3 -m venv .venv
-source .venv/bin/activate
-python -m pip install --upgrade pip
-python -m pip install -r requirements-dev.txt
-```
-
-Kiểm tra:
-
-```bash
-python scripts/verify_setup.py
-ruff check .
-mypy src scripts
-pytest
-```
-
-Smoke suite A0 trên CPU (replay backend, 20/20 tác vụ, đủ tám mock tool; kết quả ở `results/phase1/`, không commit):
-
-```bash
-python scripts/build_smoke_environment.py
-python scripts/validate_smoke_data.py
-python scripts/run_smoke.py --backend replay
-```
-
-## Tài liệu
-
-- [Research contract](docs/project/research_contract.md) · [Invariants](docs/project/invariants.md) ·
-  [Phase map](docs/project/phase_map.md)
-- [Architecture](ARCHITECTURE.md) · [Team workflow](docs/project/team_workflow.md)
-- [Decision log](docs/project/decision_log.md) · [Knowledge index](knowledge/README.md)
-
-Không commit credential. Thư mục `credential kaggle/` chỉ giữ ở máy và bị `.gitignore` loại trừ.
+- All data are synthetic. The e-mail and webhook tools are mocks and never open a network connection.
+- The data contain prompt-injection texts. They are meant for research on defences.
+- The test families were generated from a specification and reviewed by two team members.
+- The repository keeps the full development history, so the order of sealing, coding and testing can be verified.

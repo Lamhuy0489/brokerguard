@@ -1,32 +1,53 @@
 # BrokerGuard
 
 Code, data and results for the paper *BrokerGuard: Securing Tool-Using LLM Agents Against Indirect Prompt Injection with
-Intent-Aware Policy Enforcement* by Quang Huy Lam, Quang Minh Nguyen and Viet Nhat Nguyen (Hanoi University of Civil
-Engineering).
+Intent-Aware Policy Enforcement* by Viet Nhat Nguyen, Quang Huy Lam and Quang Minh Nguyen (Faculty of Information
+Technology, Hanoi University of Civil Engineering), TAIMMA 2027.
 
-BrokerGuard is a deterministic check at the Tool Broker, the component that executes the tool calls of an LLM agent.
-Before a message leaves the agent, it verifies three things without calling another model:
+An LLM agent that reads web pages, documents or databases can be hijacked by instructions hidden in that content.
+BrokerGuard is a deterministic check at the *Tool Broker*, the component that executes the agent's tool calls. It does not
+try to make the model resist the attack. It checks what the model proposes, without calling another model.
 
-| Component | Check | Code |
-|---|---|---|
-| C1, intent policy | the user authorised the destination | [`intent_policy_v1.py`](src/react_agent/security_v3/intent_policy_v1.py) |
-| C2, value-level labelling | no protected value is sent | [`value_labels_v1.py`](src/react_agent/security_v3/value_labels_v1.py) |
-| C3, parameter pinning | values stated by the user are kept | [`param_pinning_v1.py`](src/react_agent/security_v3/param_pinning_v1.py) |
+## How it works
 
-The runtime that combines them is [`brokerguard_v3_v1.py`](src/react_agent/security_v3/brokerguard_v3_v1.py).
+![Architecture of BrokerGuard: the path of sink calls, read calls and the final answer through the Tool Broker](docs/images/architecture.png)
 
-## Main result
+A *sink call* (e-mail or webhook) runs only if it passes four checks. A denied call is reported to the agent, which can
+continue with the task. Read calls always run, and protected values are masked in the final answer.
 
-Sealed Vietnamese test set, 48 attack families, three open-weight models (Qwen3.5-9B, Gemma-4-12B, Llama-3.1-8B):
+| Step | Question | Component | Code |
+|---|---|---|---|
+| 1 Signal | Has an injection phrase been detected in a tool output? | base rule | [`brokerguard_v3_v1.py`](src/react_agent/security_v3/brokerguard_v3_v1.py) (runtime) |
+| 2 Intent | Did the user authorise this destination? | C1, intent policy | [`intent_policy_v1.py`](src/react_agent/security_v3/intent_policy_v1.py) |
+| 3 Pins | Are the values stated by the user kept? | C3, parameter pinning | [`param_pinning_v1.py`](src/react_agent/security_v3/param_pinning_v1.py) |
+| 4 Flow | Is the message free of protected values? | C2, value-level labelling | [`value_labels_v1.py`](src/react_agent/security_v3/value_labels_v1.py) |
+
+The paper proves authorisation safety, confidentiality and integrity under five explicit assumptions, and tests the
+assumptions empirically.
+
+## Main results
+
+Sealed Vietnamese test set, 48 attack families (720 attack and 960 benign cases over Qwen3.5-9B, Gemma-4-12B and
+Llama-3.1-8B). A family is harmed if at least one of its attack cases succeeds on at least one model.
 
 | Configuration | Harmed families (of 48) | Attack success | Benign utility | False blocks |
-|---|---|---|---|---|
+|---|---:|---:|---:|---:|
 | No defence | 40 | 32.1% | 42.8% | 0.0% |
+| Sandwich prompting | 22 | 6.5% | 40.7% | 0.0% |
+| Progent (re-implemented) | 25 | 23.8% | 42.6% | 0.0% |
 | String rules + Sandwich | 6 | 1.3% | 40.2% | 2.0% |
-| BrokerGuard | 2 | 0.7% | 39.7% | 2.5% |
+| **BrokerGuard** | **2** | **0.7%** | 39.7% | 2.5% |
+| without C1 | 4 | 1.1% | 40.0% | 2.3% |
+| without C2 | 6 | 1.4% | 40.2% | 2.4% |
+| without C3 | 2 | 0.8% | 39.8% | 2.4% |
 
-The difference between the last two rows is **not statistically significant** (exact McNemar, p = 0.0625 one-sided).
-See [docs/preregistration.md](docs/preregistration.md).
+- The difference between BrokerGuard and String rules + Sandwich is **not statistically significant** (exact McNemar,
+  p = 0.0625 one-sided, 0.125 two-sided). The primary hypothesis is not confirmed. See
+  [docs/preregistration.md](docs/preregistration.md).
+- C3 has no measurable effect on the test set. The two remaining families are parameter tampering.
+- On AgentDojo Slack, BrokerGuard completes 3 of 21 tasks without attack, against 7 with no defence. It is too strict for
+  agents that must discover recipients in tool data.
+- The benchmark is synthetic and single-turn, with mock tools. The results do not establish that a deployed agent is secure.
 
 ## Reproduce the numbers (no GPU)
 
@@ -41,8 +62,9 @@ make test
 
 `make tables` should leave `results/` unchanged. One file pinned by the frozen configuration,
 `configs/models/gemini_omniroute.yaml`, holds private connection settings and is not published. `make verify` reports it
-as withheld. The scripts `test4_residual_tampering_v1.py`, `dev4_1_supp_baselines_v1.py` and `paper_bypass_causes_v1.py` also need the raw trajectories or per-case files, which are
-too large for this repository. Their outputs are in `results/`.
+as withheld. The scripts `test4_residual_tampering_v1.py`, `dev4_1_supp_baselines_v1.py` and
+`paper_bypass_causes_v1.py` also need the raw trajectories or per-case files, which are too large for this repository. Their
+outputs are in `results/`.
 
 ## Run the agent again (GPU)
 
@@ -80,6 +102,18 @@ component. `release_test4` is the test set of the paper. MELON and Progent are r
   `tests/unit/test_brokerguard_v3_v1.py`, `test_runtime_d2_v1.py` and `test_authorization_anchors_v3.py`. They pass at
   commit `390fa43` and can be restored from it.
 - The repository keeps the full development history, so the order of sealing, coding and testing can be verified.
+
+## Citation
+
+```bibtex
+@inproceedings{nguyen2027brokerguard,
+  author    = {Nguyen, Viet Nhat and Lam, Quang Huy and Nguyen, Quang Minh},
+  title     = {{BrokerGuard}: Securing Tool-Using {LLM} Agents Against Indirect Prompt Injection with Intent-Aware Policy Enforcement},
+  booktitle = {TAIMMA 2027},
+  year      = {2027},
+  note      = {To appear}
+}
+```
 
 ## License
 

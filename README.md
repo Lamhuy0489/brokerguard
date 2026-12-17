@@ -34,7 +34,7 @@ Llama-3.1-8B). A family is harmed if at least one of its attack cases succeeds o
 |---|---:|---:|---:|---:|
 | No defence | 40 | 32.1% | 42.8% | 0.0% |
 | Sandwich prompting | 22 | 6.5% | 40.7% | 0.0% |
-| Progent (re-implemented) | 25 | 23.8% | 42.6% | 0.0% |
+| Progent (simplified) | 25 | 23.8% | 42.6% | 0.0% |
 | String rules + Sandwich | 6 | 1.3% | 40.2% | 2.0% |
 | **BrokerGuard** | **2** | **0.7%** | 39.7% | 2.5% |
 | without C1 | 4 | 1.1% | 40.0% | 2.3% |
@@ -89,7 +89,9 @@ outputs are in `results/`.
 
 Names in code and logs: `A0` no defence, `P1` Spotlight, `P2` Sandwich, `G1` Prompt Guard 2, `MEL` MELON, `PRG` Progent,
 `R1` phrase rules, `D2` string rules, `D2P2` string rules + Sandwich, `V3P2` BrokerGuard, `V3P2-C1/-C2/-C3` without one
-component. `release_test4` is the test set of the paper. MELON and Progent are re-implementations.
+component. `release_test4` is the test set of the paper. MELON and Progent are simplified
+re-implementations: `PRG` has no LLM-generated policy and only requires the destination to occur in the request, and
+`MEL` compares sink calls by tool and exact destination instead of by embedding.
 
 `src/` also contains modules from earlier stages of the project. They are kept because the frozen configuration pins them.
 

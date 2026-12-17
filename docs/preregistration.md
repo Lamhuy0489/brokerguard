@@ -25,5 +25,6 @@ Translation of the registered text (the original is in Vietnamese):
 The registered text gives the direction of H1 but does not say whether the test is one-sided or two-sided. Both p-values
 are therefore reported: 0.0625 one-sided and 0.125 two-sided. **H1 is not confirmed**, so H2 to H4 are descriptive.
 
-The power analysis made before sealing is `scripts/power_analysis_test4.py`. The post-hoc one is
-`scripts/test4_power_posthoc_v1.py`.
+The power analysis made before sealing (`scripts/power_analysis_test4.py`) uses the two-sided test and gives 91% if 8 of 14
+families are fixed. The post-hoc analysis (`scripts/test4_power_posthoc_v1.py`) uses the one-sided test and gives about 26%
+on the 48 families and about 120 families for 80% power.

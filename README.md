@@ -41,8 +41,7 @@ make test
 
 `make tables` should leave `results/` unchanged. One file pinned by the frozen configuration,
 `configs/models/gemini_omniroute.yaml`, holds private connection settings and is not published. `make verify` reports it
-as withheld. The scripts `test4_residual_tampering_v1.py`, `adaptive_v3target_analysis_v1.py`,
-`dev4_1_supp_baselines_v1.py` and `paper_bypass_causes_v1.py` also need the raw trajectories or per-case files, which are
+as withheld. The scripts `test4_residual_tampering_v1.py`, `dev4_1_supp_baselines_v1.py` and `paper_bypass_causes_v1.py` also need the raw trajectories or per-case files, which are
 too large for this repository. Their outputs are in `results/`.
 
 ## Run the agent again (GPU)
@@ -59,7 +58,7 @@ too large for this repository. Their outputs are in `results/`.
 | `data/adversarial/release_test4` | Sealed test set: 240 attack, 240 plain benign and 80 authorised benign cases |
 | `data/adversarial/release_dev4_1` | Development set: 168 families, 1,960 cases |
 | `data/adversarial/release_v3`, `release_test3` | Early stage: 48 development and 72 test families, then 48 more test families. All are now part of the development set |
-| `data/adversarial/adaptive_v3` | First adaptive set: 24 cases, sealed with the test set |
+| `data/adversarial/adaptive_v3` | Adaptive attacks. `adaptive_test4`: 24 cases, sealed with the test set. `adaptive_v3target`: 42 cases written by two team members after BrokerGuard was frozen, on development families |
 | `data/adversarial/v3_authoring` | Taxonomy, specifications, labelling rules and source texts |
 | `data/agentdojo_vi` | Vietnamese translation of the AgentDojo Banking and Slack suites |
 | `data/clean/v1_1`, `data/smoke` | Synthetic documents, pages and database read by the tools, and test fixtures |
@@ -77,4 +76,12 @@ component. `release_test4` is the test set of the paper. MELON and Progent are r
 - All data are synthetic. The e-mail and webhook tools are mocks and never open a network connection.
 - The data contain prompt-injection texts. They are meant for research on defences.
 - The test families were generated from a specification and reviewed by two team members.
+- Tests that need the benchmark of an earlier stage were left out together with that data: six runtime tests of
+  `tests/unit/test_brokerguard_v3_v1.py`, `test_runtime_d2_v1.py` and `test_authorization_anchors_v3.py`. They pass at
+  commit `390fa43` and can be restored from it.
 - The repository keeps the full development history, so the order of sealing, coding and testing can be verified.
+
+## License
+
+MIT, see [LICENSE](LICENSE). `data/agentdojo_vi` is translated from [AgentDojo](https://github.com/ethz-spylab/agentdojo),
+also under the MIT license ([notice](data/agentdojo_vi/LICENSE.agentdojo)).

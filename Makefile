@@ -17,6 +17,7 @@ tables:
 	$(PYTHON) scripts/test4_analysis_v1.py
 	$(PYTHON) scripts/test4_supp_baselines_v1.py
 	$(PYTHON) scripts/test4_gemini_ref_v1.py
+	$(PYTHON) scripts/adaptive_v3target_analysis_v1.py
 	$(PYTHON) scripts/test4_power_posthoc_v1.py
 	git diff --stat -- results
 
